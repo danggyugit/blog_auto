@@ -130,6 +130,26 @@ def test_fetch(monkeypatch):
             assert "메뉴" not in got.text and got.title == "안내"
 
 
+def test_fetch_retries_dropped_connection(monkeypatch):
+    seq = [research.requests.ConnectionError(), _response(f"<main>{TEXT}</main>".encode())]
+
+    def get(*a, **k):
+        r = seq.pop(0)
+        if isinstance(r, Exception):
+            raise r
+        return r
+    monkeypatch.setattr(research.requests, "get", get)
+    monkeypatch.setattr(research.time, "sleep", lambda s: None)
+    assert research.fetch(URL)
+
+
+def test_page_furniture_dates_do_not_prove_freshness():
+    page = "2026.01.10 발표\n오늘 2027.01.05\n2027년 1월 5일\nCopyright 2027 기관\n2027.01.15 마감"
+    got = research.drop_page_dates(page, date(2027, 1, 5))
+    assert "2027.01.05" not in got and "1월 5일" not in got and "Copyright" not in got
+    assert "2026.01.10" in got and "2027.01.15" in got
+
+
 # ---- 주제 ----
 def test_calendar_every_entry_appears_once_a_year():
     seen, d = {}, date(2027, 1, 1)

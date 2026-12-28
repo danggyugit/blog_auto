@@ -1,11 +1,14 @@
 """공식 출처 확보. 검색은 Claude가 하고, 본문은 직접 받아 근거 대조에 쓴다."""
 import io
+import re
+import time
+from datetime import datetime
 from urllib.parse import urlparse
 
 import requests
 from bs4 import BeautifulSoup
 
-from .config import OFFICIAL_DOMAINS
+from .config import KST, OFFICIAL_DOMAINS
 from .models import FoundSources, Source
 
 MAX_BYTES = 3_000_000
@@ -36,23 +39,37 @@ def html_to_text(html) -> tuple[str, str]:
     return title, "\n".join(x for x in lines if x)
 
 
-def fetch(url: str) -> Source | None:
-    """공식 페이지 본문. 쓸 수 없으면 None."""
-    try:
-        with requests.get(url, headers=HEADERS, timeout=20, stream=True) as r:
-            # 리다이렉트로 공식 도메인을 벗어난 경우도 버린다
-            if r.status_code != 200 or not is_official(r.url):
+def drop_page_dates(text: str, today) -> str:
+    """페이지 틀에 찍히는 오늘 날짜와 저작권 연도를 지운다. 남겨 두면 지난 자료가 올해 자료로 통과한다."""
+    text = re.sub(rf"{today.year}\s*[.\-/년]\s*0?{today.month}\s*[.\-/월]\s*0?{today.day}(?!\d)", "", text)
+    return "\n".join(x for x in text.splitlines() if not re.search(r"copyright|ⓒ|©", x, re.I))
+
+
+def fetch(url: str, tries=3) -> Source | None:
+    """공식 페이지 본문. 쓸 수 없으면 None. 공공 사이트는 간헐적으로 끊겨서 연결 오류만 다시 시도한다."""
+    for i in range(tries):
+        try:
+            return _fetch(url)
+        except requests.RequestException:
+            if i < tries - 1:
+                time.sleep(2 * (i + 1))
+    return None
+
+
+def _fetch(url: str) -> Source | None:
+    with requests.get(url, headers=HEADERS, timeout=15, stream=True) as r:
+        # 리다이렉트로 공식 도메인을 벗어난 경우도 버린다
+        if r.status_code != 200 or not is_official(r.url):
+            return None
+        if "html" not in r.headers.get("content-type", ""):
+            return None
+        body = io.BytesIO()
+        for chunk in r.iter_content(65536):
+            body.write(chunk)
+            if body.tell() > MAX_BYTES:
                 return None
-            if "html" not in r.headers.get("content-type", ""):
-                return None
-            body = io.BytesIO()
-            for chunk in r.iter_content(65536):
-                body.write(chunk)
-                if body.tell() > MAX_BYTES:
-                    return None
-    except requests.RequestException:
-        return None
     title, text = html_to_text(body.getvalue())
+    text = drop_page_dates(text, datetime.now(KST).date())
     if len(text) < 300 or len(text) > MAX_CHARS:
         # 너무 짧으면 스크립트로 그리는 페이지, 너무 길면 목록일 가능성이 크다. 잘라 쓰지 않는다.
         return None
