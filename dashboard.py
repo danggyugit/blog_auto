@@ -13,10 +13,9 @@ st.set_page_config("블로그 자동 운영", layout="wide")
 st.title("블로그 자동 운영")
 
 counts = dict(db.rows("SELECT state,COUNT(*) FROM posts GROUP BY state"))
-cols = st.columns(5)
+cols = st.columns(4)
 for c, (label, key) in zip(cols, (("예약", "SCHEDULED"), ("발행", "PUBLISHED"), ("폐기", "REJECTED"), ("오류", "FAILED"))):
     c.metric(label, counts.get(key, 0))
-cols[4].metric("이달 비용", f"${db.month_cost():.2f}", f"상한 ${cfg.monthly_budget:.0f}", delta_color="off")
 
 paused = db.get("paused") == "1"
 on = st.toggle("새 글 자동 생성", value=not paused)

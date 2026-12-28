@@ -1,6 +1,6 @@
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 
 @dataclass
@@ -11,7 +11,6 @@ class Topic:
     brief: str = ""
     priority: float = 0
     must_contain: str = ""  # 출처 본문에 꼭 있어야 하는 문자열(예: 올해 연도)
-    sources: list = field(default_factory=list)  # 이미 확보한 출처
 
 
 @dataclass
@@ -21,51 +20,34 @@ class Source:
     text: str
 
 
-class FoundSource(BaseModel):
-    url: str
-    why: str
-
-
-class FoundSources(BaseModel):
-    sources: list[FoundSource]
-
-
-class PolicyItem(BaseModel):
-    title: str
-    url: str
-    published_date: str
-    reader_benefit: str
-
-
-class PolicyItems(BaseModel):
-    items: list[PolicyItem]
-
-
 class Section(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     heading: str
-    paragraphs: list[str]
-    bullets: list[str]
-    table: list[list[str]]
+    paragraphs: list[str] = []
+    bullets: list[str] = []
+    table: list[list[str]] = []
 
 
 class Faq(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     question: str
     answer: str
 
 
 class Fact(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     statement: str
     quote: str
     source_url: str
 
 
 class Draft(BaseModel):
-    enough_information: bool
+    model_config = ConfigDict(extra="forbid")
     title: str
     description: str
     summary: list[str]
     sections: list[Section]
-    faqs: list[Faq]
+    faqs: list[Faq] = []
     tags: list[str]
     facts: list[Fact]
 
@@ -77,12 +59,3 @@ class Draft(BaseModel):
             parts += [f.question, f.answer]
         return "\n".join(parts)
 
-
-class Issue(BaseModel):
-    quote_from_draft: str
-    problem: str
-
-
-class Review(BaseModel):
-    issues: list[Issue]
-    publishable: bool

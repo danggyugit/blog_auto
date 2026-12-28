@@ -28,8 +28,6 @@ def check(draft, sources, topic, past_titles=()) -> list[str]:
     p = []
     text = draft.visible_text()
     corpus = "\n".join(s.text for s in sources)
-    if not draft.enough_information:
-        p.append("공식 자료 부족")
     if topic.must_contain and topic.must_contain not in corpus:
         p.append(f"출처에 {topic.must_contain}년 자료가 없음")
     if not 10 <= len(draft.title) <= 60:

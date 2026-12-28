@@ -35,28 +35,27 @@ def _env(name, default=""):
     return field(default_factory=lambda: os.environ.get(name) or default)
 
 
+FONTS = [
+    "C:/Windows/Fonts/malgunbd.ttf", "/System/Library/Fonts/AppleSDGothicNeo.ttc",
+    "/usr/share/fonts/truetype/nanum/NanumGothicBold.ttf",
+]
+
+
 @dataclass
 class Config:
-    model: str = _env("BLOG_MODEL")
-    price_in: float = _env("BLOG_PRICE_IN", "5")
-    price_out: float = _env("BLOG_PRICE_OUT", "25")
-    monthly_budget: float = _env("BLOG_MONTHLY_BUDGET_USD", "30")
-    publisher: str = _env("BLOG_PUBLISHER", "file")
-    data_go_kr_key: str = _env("DATA_GO_KR_KEY")
+    blog_id: str = _env("BLOG_ID")
     posts_per_day: int = _env("BLOG_POSTS_PER_DAY", "1")
     hours: str = _env("BLOG_HOURS", "7-22")
     min_gap: int = _env("BLOG_MIN_GAP_MIN", "120")
-    font: str = _env("BLOG_FONT", "/usr/share/fonts/truetype/nanum/NanumGothicBold.ttf")
-    webhook: str = _env("BLOG_WEBHOOK")
+    font: str = _env("BLOG_FONT")
     var: Path = _env("BLOG_VAR", "var")
 
     def __post_init__(self):
-        self.price_in, self.price_out = float(self.price_in), float(self.price_out)
-        self.monthly_budget = float(self.monthly_budget)
         self.posts_per_day, self.min_gap = int(self.posts_per_day), int(self.min_gap)
         self.start_hour, self.end_hour = (int(x) for x in self.hours.split("-"))
         if not 0 <= self.start_hour < self.end_hour <= 24:
             raise ValueError("BLOG_HOURS는 7-22 형식이어야 합니다")
+        self.font = self.font or next((f for f in FONTS if Path(f).exists()), "")
         self.var = Path(self.var)
         if not self.var.is_absolute():
             self.var = ROOT / self.var

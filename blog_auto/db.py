@@ -7,15 +7,14 @@ SCHEMA = """
 CREATE TABLE IF NOT EXISTS posts(
   id INTEGER PRIMARY KEY, topic_key TEXT UNIQUE NOT NULL, category TEXT NOT NULL,
   topic TEXT NOT NULL, state TEXT NOT NULL, title TEXT, draft TEXT, sources TEXT,
-  reason TEXT, scheduled_at TEXT, remote_id TEXT, url TEXT, publisher TEXT,
+  reason TEXT, scheduled_at TEXT, url TEXT, tries INTEGER NOT NULL DEFAULT 0,
   created_at TEXT NOT NULL, updated_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS events(
   id INTEGER PRIMARY KEY, at TEXT NOT NULL, post_id INTEGER, kind TEXT NOT NULL, detail TEXT);
-CREATE TABLE IF NOT EXISTS usage(
-  id INTEGER PRIMARY KEY, at TEXT NOT NULL, step TEXT, tokens_in INTEGER, tokens_out INTEGER, usd REAL);
 CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT NOT NULL);
 """
-# DRAFTING -> PUBLISHING -> SCHEDULED -> PUBLISHED, 중간 탈락은 REJECTED(품질) / FAILED(기술 오류)
+# DRAFTING -> PUBLISHING(검문 통과, 브라우저 작업 중) -> SCHEDULED -> PUBLISHED
+# 탈락은 REJECTED(품질, 다시 쓰지 않음) / FAILED(기술 오류, 재시도 가능)
 STATES = ("DRAFTING", "REJECTED", "PUBLISHING", "SCHEDULED", "PUBLISHED", "FAILED")
 
 
@@ -35,6 +34,10 @@ class DB:
     def used_keys(self) -> set:
         """다시 쓰지 않을 주제. FAILED는 기술 오류라서 재시도할 수 있다."""
         return {r[0] for r in self.rows("SELECT topic_key FROM posts WHERE state!='FAILED'")}
+
+    def post(self, key):
+        r = self.rows("SELECT * FROM posts WHERE topic_key=?", key)
+        return r[0] if r else None
 
     def start(self, topic) -> int:
         with self.con:
@@ -61,14 +64,6 @@ class DB:
         with self.con:
             self.con.execute("INSERT INTO events(at,post_id,kind,detail) VALUES(?,?,?,?)",
                              (now(), post_id, kind, str(detail)))
-
-    def add_usage(self, step, tin, tout, usd):
-        with self.con:
-            self.con.execute("INSERT INTO usage(at,step,tokens_in,tokens_out,usd) VALUES(?,?,?,?,?)",
-                             (now(), step, tin, tout, usd))
-
-    def month_cost(self) -> float:
-        return self.rows("SELECT COALESCE(SUM(usd),0) FROM usage WHERE at LIKE ?", now()[:7] + "%")[0][0]
 
     def get(self, key, default=""):
         r = self.rows("SELECT value FROM settings WHERE key=?", key)
