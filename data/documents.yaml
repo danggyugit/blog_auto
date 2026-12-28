@@ -1,0 +1,18 @@
+# issuer: 실제 담당 기관. 정부24가 아닌 서류를 정부24 서류로 설명하지 않기 위한 정보다.
+- {key: resident-register, name: 주민등록등본, issuer: 행정안전부(정부24), demand: 5}
+- {key: resident-abstract, name: 주민등록초본, issuer: 행정안전부(정부24), demand: 5}
+- {key: family-relation, name: 가족관계증명서, issuer: 대법원 전자가족관계등록시스템, demand: 5}
+- {key: basic-certificate, name: 기본증명서, issuer: 대법원 전자가족관계등록시스템, demand: 4}
+- {key: marriage-relation, name: 혼인관계증명서, issuer: 대법원 전자가족관계등록시스템, demand: 4}
+- {key: real-estate-registry, name: 부동산 등기사항증명서(등기부등본), issuer: 대법원 인터넷등기소, demand: 5}
+- {key: building-ledger, name: 건축물대장, issuer: 국토교통부(정부24), demand: 4}
+- {key: land-ledger, name: 토지대장, issuer: 국토교통부(정부24), demand: 3}
+- {key: local-tax-clearance, name: 지방세 납세증명서, issuer: 지방자치단체(위택스·정부24), demand: 4}
+- {key: national-tax-clearance, name: 국세 납세증명서, issuer: 국세청 홈택스, demand: 4}
+- {key: income-certificate, name: 소득금액증명, issuer: 국세청 홈택스, demand: 5}
+- {key: business-registration, name: 사업자등록증명, issuer: 국세청 홈택스, demand: 4}
+- {key: health-insurance-eligibility, name: 건강보험 자격득실확인서, issuer: 국민건강보험공단, demand: 5}
+- {key: health-insurance-payment, name: 건강보험료 납부확인서, issuer: 국민건강보험공단, demand: 4}
+- {key: car-register, name: 자동차등록원부, issuer: 국토교통부(정부24·자동차365), demand: 3}
+- {key: entry-exit, name: 출입국사실증명, issuer: 법무부(정부24), demand: 4}
+- {key: military-service, name: 병적증명서, issuer: 병무청(정부24), demand: 3}

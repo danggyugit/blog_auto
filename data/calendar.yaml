@@ -1,0 +1,25 @@
+# 주제를 꺼내는 시기만 정한다. 글에 들어가는 날짜와 금액은 매번 공식 자료에서 가져온다.
+# start~end: 독자가 챙겨야 하는 대략적인 기간(MM-DD), lead: 며칠 전부터 쓸지, demand: 관심도 1~5
+- {key: car-tax-prepay, topic: 자동차세 연납 신청, start: "01-16", end: "01-31", demand: 5, brief: "신청 기간, 공제율, 위택스 신청 방법, 환급"}
+- {key: year-end-tax, topic: 연말정산 간소화 서비스, start: "01-15", end: "02-15", demand: 5, brief: "이용 기간, 조회 자료, 누락되기 쉬운 공제 자료, 올해 달라진 점"}
+- {key: vat-second-final, topic: 1월 부가가치세 확정신고, start: "01-01", end: "01-25", demand: 4, brief: "신고 대상, 기한, 신고 방법"}
+- {key: policy-changes, topic: 새해 달라지는 제도, start: "01-01", end: "01-31", demand: 5, brief: "생활에 영향이 큰 변경 사항"}
+- {key: eitc-second-half, topic: 근로장려금 하반기분 신청, start: "03-01", end: "03-15", demand: 5, brief: "신청 대상, 소득·재산 요건, 기간, 방법"}
+- {key: corporate-tax, topic: 법인세 신고, start: "03-01", end: "03-31", demand: 3, brief: "12월 결산법인 신고 기한, 방법, 분납"}
+- {key: vat-first-pre, topic: 4월 부가가치세 예정신고, start: "04-01", end: "04-25", demand: 3, brief: "대상, 예정고지와 예정신고 차이, 기한"}
+- {key: corporate-local-tax, topic: 법인지방소득세 신고, start: "04-01", end: "04-30", demand: 2, brief: "대상, 기한, 신고 방법"}
+- {key: income-tax, topic: 종합소득세 신고, start: "05-01", end: "05-31", lead: 21, demand: 5, brief: "신고 대상, 기한, 홈택스 신고 방법, 유의사항"}
+- {key: eitc-regular, topic: 근로·자녀장려금 정기 신청, start: "05-01", end: "05-31", demand: 5, brief: "대상, 요건, 기간, 방법, 지급"}
+- {key: car-tax-first, topic: 자동차세 1기분 납부, start: "06-16", end: "06-30", demand: 4, brief: "납부 기간, 방법, 미납 시 불이익"}
+- {key: energy-summer, topic: 에너지바우처 신청, start: "06-01", end: "08-31", demand: 4, brief: "대상, 지원 금액, 신청 기간과 방법"}
+- {key: property-tax-first, topic: 7월 재산세 납부, start: "07-16", end: "07-31", demand: 5, brief: "과세 대상, 과세기준일, 납부 기간과 방법"}
+- {key: vat-first-final, topic: 7월 부가가치세 확정신고, start: "07-01", end: "07-25", demand: 4, brief: "대상, 기한, 신고 방법"}
+- {key: resident-tax, topic: 주민세 납부, start: "08-16", end: "08-31", demand: 4, brief: "개인분과 사업소분, 납부 기간, 방법"}
+- {key: eitc-first-half, topic: 근로장려금 상반기분 신청, start: "09-01", end: "09-15", demand: 5, brief: "대상, 요건, 기간, 방법"}
+- {key: property-tax-second, topic: 9월 재산세 납부, start: "09-16", end: "09-30", demand: 4, brief: "7월분과 차이, 납부 기간, 방법"}
+- {key: flu-shot, topic: 독감 무료 예방접종, start: "09-20", end: "11-30", demand: 4, brief: "무료 대상, 접종 기간, 접종 기관 찾기"}
+- {key: vat-second-pre, topic: 10월 부가가치세 예정신고, start: "10-01", end: "10-25", demand: 3, brief: "대상, 기한, 방법"}
+- {key: year-end-preview, topic: 연말정산 미리보기 이용, start: "11-01", end: "12-20", demand: 4, brief: "이용 방법, 확인할 항목, 올해 달라진 점"}
+- {key: income-tax-interim, topic: 종합소득세 중간예납, start: "11-01", end: "11-30", demand: 4, brief: "대상, 납부 기한, 분납, 추계신고"}
+- {key: comprehensive-property-tax, topic: 종합부동산세 납부, start: "12-01", end: "12-15", demand: 4, brief: "대상, 납부 기간, 분납, 방법"}
+- {key: car-tax-second, topic: 자동차세 2기분 납부, start: "12-16", end: "12-31", demand: 4, brief: "납부 기간, 방법, 미납 시 불이익"}
